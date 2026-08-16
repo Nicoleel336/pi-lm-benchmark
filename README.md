@@ -34,6 +34,8 @@ ollama_piaui_benchmark/
 ├── app.py
 ├── benchmark_piaui.csv
 ├── requirements.txt
+├── setup.ps1
+├── run.ps1
 ├── README.md
 └── .streamlit/
     └── config.toml
@@ -42,11 +44,62 @@ ollama_piaui_benchmark/
 - `app.py`: aplicação Web e lógica do benchmark.
 - `benchmark_piaui.csv`: perguntas, alternativas, gabaritos e fontes.
 - `requirements.txt`: dependências Python.
+- `setup.ps1`: configura o ambiente, instala dependências e baixa os modelos sugeridos.
+- `run.ps1`: inicia o Ollama, quando necessário, e executa a aplicação.
 - `.streamlit/config.toml`: configurações visuais da aplicação.
 
 ---
 
-## 1. Instalar o Ollama
+## Como rodar a aplicação
+
+### Opção 1: execução automática no Windows
+
+Esta é a forma mais simples de preparar e executar o projeto.
+
+1. Instale o **Python 3.12 ou superior**.
+2. Instale o **Ollama**.
+3. Abra o PowerShell na pasta do projeto.
+4. Se necessário, libere a execução de scripts apenas para esta sessão:
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+```
+
+5. Execute o script de configuração:
+
+```powershell
+.\setup.ps1
+```
+
+Esse script cria o ambiente virtual `.venv`, instala as dependências do `requirements.txt`, verifica o Ollama e baixa os modelos:
+
+```text
+llama3.2:3b
+qwen3.5:4b
+gemma3:4b
+```
+
+6. Depois que a configuração terminar, rode a aplicação:
+
+```powershell
+.\run.ps1
+```
+
+7. Abra o endereço exibido no terminal:
+
+```text
+http://localhost:8501
+```
+
+Para encerrar a aplicação, volte ao terminal e pressione `Ctrl + C`.
+
+---
+
+### Opção 2: execução manual
+
+Use esta opção se preferir executar cada etapa manualmente.
+
+#### 1. Instalar o Ollama
 
 Instale o Ollama no computador e, em seguida, abra o PowerShell para verificar a instalação:
 
@@ -62,7 +115,7 @@ ollama list
 
 ---
 
-## 2. Baixar os modelos
+#### 2. Baixar os modelos
 
 No PowerShell, execute:
 
@@ -82,7 +135,7 @@ Os três modelos devem aparecer na lista.
 
 ---
 
-## 3. Criar um ambiente virtual Python
+#### 3. Criar um ambiente virtual Python
 
 Abra o terminal na pasta do projeto:
 
@@ -110,7 +163,7 @@ Após a ativação, o terminal deverá mostrar algo semelhante a:
 
 ---
 
-## 4. Instalar as dependências
+#### 4. Instalar as dependências
 
 Com o ambiente virtual ativado:
 
@@ -133,7 +186,7 @@ python -c "import streamlit; print(streamlit.__version__)"
 
 ---
 
-## 5. Executar a aplicação
+#### 5. Executar a aplicação
 
 Com o ambiente virtual ativado e o Ollama em execução:
 
@@ -153,7 +206,7 @@ Abra esse endereço no navegador.
 
 ---
 
-## 6. Usar a aplicação
+## Usar a aplicação
 
 Na interface:
 
